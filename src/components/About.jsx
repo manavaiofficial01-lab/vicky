@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import profileMainImg from '../assets/image-2.png';
+const profileMainImg = '/image-2.png';
 import { Briefcase, Calendar, MapPin, CheckCircle2 } from 'lucide-react';
 
 const fadeLeft = {

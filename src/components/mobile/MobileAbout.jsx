@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import profileImage from '../../assets/image-2.png';
+const profileImage = '/image-2.png';
 import { Briefcase, Calendar, MapPin, CheckCircle2, Sparkles } from 'lucide-react';
 
 const experiences = [

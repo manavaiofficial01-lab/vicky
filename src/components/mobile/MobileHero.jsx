@@ -1,7 +1,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { ArrowDown, Sparkles, Play, ArrowUpRight } from 'lucide-react';
-import profileMainImg from '../../assets/profile-main.png';
+const profileMainImg = '/profile-main.png';
 
 const MobileHero = () => {
     const scrollToWorks = (e) => {
