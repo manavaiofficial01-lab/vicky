@@ -1,140 +1,64 @@
-import React, { useEffect, useState } from 'react';
-import { motion, useScroll, useSpring } from 'framer-motion';
+import React, { useState, useEffect } from 'react';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
-import Skills from './components/Skills';
-import Experience from './components/Experience';
-import Achievements from './components/Achievements';
-import Certificates from './components/Certificates';
-import Showcase from './components/Showcase';
-import Media from './components/Media';
 import About from './components/About';
-import CTA from './components/CTA';
-import Footer from './components/Footer';
+import Works from './components/Works';
+import Contact from './components/Contact';
+import Tools from './components/Tools';
+import MobileApp from './components/mobile/MobileApp';
 
-// Custom Cursor Component
-const CustomCursor = () => {
-  const [position, setPosition] = useState({ x: 0, y: 0 });
-  const [isPointer, setIsPointer] = useState(false);
-  const [isVisible, setIsVisible] = useState(false);
-
-  useEffect(() => {
-    const handleMouseMove = (e) => {
-      setPosition({ x: e.clientX, y: e.clientY });
-      setIsVisible(true);
-      const target = e.target;
-      const isClickable = window.getComputedStyle(target).cursor === 'pointer' ||
-        target.tagName === 'A' ||
-        target.tagName === 'BUTTON';
-      setIsPointer(isClickable);
-    };
-
-    const handleMouseLeave = () => setIsVisible(false);
-    const handleMouseEnter = () => setIsVisible(true);
-
-    window.addEventListener('mousemove', handleMouseMove);
-    document.addEventListener('mouseleave', handleMouseLeave);
-    document.addEventListener('mouseenter', handleMouseEnter);
-
-    return () => {
-      window.removeEventListener('mousemove', handleMouseMove);
-      document.removeEventListener('mouseleave', handleMouseLeave);
-      document.removeEventListener('mouseenter', handleMouseEnter);
-    };
-  }, []);
-
+/* ── Desktop Application Layout (Preserved Exactly As Before) ── */
+function DesktopApp() {
   return (
-    <motion.div
-      style={{
-        position: 'fixed',
-        top: 0,
-        left: 0,
-        width: isPointer ? 48 : 24,
-        height: isPointer ? 48 : 24,
-        borderRadius: '50%',
-        border: '1.5px solid rgba(255, 255, 255, 0.3)',
-        backgroundColor: isPointer ? 'rgba(255, 255, 255, 0.05)' : 'transparent',
-        pointerEvents: 'none',
-        zIndex: 9999,
-        mixBlendMode: 'difference',
-        opacity: isVisible ? 1 : 0
-      }}
-      animate={{
-        x: position.x - (isPointer ? 24 : 12),
-        y: position.y - (isPointer ? 24 : 12),
-      }}
-      transition={{ type: 'spring', damping: 25, stiffness: 300, mass: 0.5 }}
-      className="hidden md:block"
-    />
+    <div style={{ minHeight: '100vh', position: 'relative', background: '#ffffff', color: '#111111' }}>
+      <Navbar />
+      <main style={{ position: 'relative', width: '100%' }}>
+        <Hero />
+        <About />
+        <Tools />
+        {/* Section 4: Unified Works, Contact & Footer Sheet (Normal Continuous Scroll) */}
+        <div
+          style={{
+            position: 'relative',
+            zIndex: 20,
+            background: '#ffffff',
+            borderRadius: 'clamp(32px, 5vw, 56px) clamp(32px, 5vw, 56px) 0 0',
+            borderTop: '1px solid rgba(0, 0, 0, 0.08)',
+            boxShadow: '0 -30px 80px -10px rgba(0, 0, 0, 0.16), 0 -10px 30px rgba(0, 0, 0, 0.08)',
+          }}
+        >
+          <Works />
+          <Contact />
+        </div>
+      </main>
+    </div>
   );
-};
+}
 
+/* ── Main App with Device / Screen Detection ── */
 function App() {
-  const [theme, setTheme] = useState('dark');
-  const { scrollYProgress } = useScroll();
-  const scaleX = useSpring(scrollYProgress, {
-    stiffness: 100,
-    damping: 30,
-    restDelta: 0.001
+  const [isMobile, setIsMobile] = useState(() => {
+    if (typeof window !== 'undefined') {
+      return window.innerWidth <= 768;
+    }
+    return false;
   });
 
   useEffect(() => {
-    document.documentElement.setAttribute('data-theme', theme);
-  }, [theme]);
+    const handleResize = () => {
+      setIsMobile(window.innerWidth <= 768);
+    };
 
-  const toggleTheme = () => {
-    setTheme(prev => prev === 'dark' ? 'light' : 'dark');
-  };
+    window.addEventListener('resize', handleResize);
+    window.addEventListener('orientationchange', handleResize);
 
-  return (
-    <div style={{ minHeight: '100vh', position: 'relative' }}>
-      <CustomCursor />
+    return () => {
+      window.removeEventListener('resize', handleResize);
+      window.removeEventListener('orientationchange', handleResize);
+    };
+  }, []);
 
-      {/* Progress Bar */}
-      <motion.div
-        style={{
-          position: 'fixed',
-          top: 0,
-          left: 0,
-          right: 0,
-          height: 2,
-          background: 'var(--accent)',
-          transformOrigin: 'left',
-          scaleX,
-          zIndex: 1000
-        }}
-      />
-
-      <Navbar theme={theme} toggleTheme={toggleTheme} />
-
-      <main>
-        <Hero />
-        <Skills />
-        <Showcase />
-        <Experience />
-        <Achievements />
-        <Certificates />
-        <Media />
-        <About />
-        <CTA />
-      </main>
-
-      <Footer />
-
-      {/* Noise Texture Overlay */}
-      <div
-        style={{
-          position: 'fixed',
-          inset: 0,
-          pointerEvents: 'none',
-          zIndex: 50,
-          opacity: 0.015,
-          mixBlendMode: 'overlay',
-          backgroundImage: 'url(https://grainy-gradients.vercel.app/noise.svg)'
-        }}
-      />
-    </div>
-  );
+  return isMobile ? <MobileApp /> : <DesktopApp />;
 }
 
 export default App;

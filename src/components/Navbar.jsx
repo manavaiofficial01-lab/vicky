@@ -1,180 +1,368 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Menu, X, Command, Sun, Moon } from 'lucide-react';
-import profileImg from '../assets/profile.jpg';
+import { ArrowUpRight, Menu, X } from 'lucide-react';
 
-const Navbar = ({ theme, toggleTheme }) => {
-    const [isScrolled, setIsScrolled] = useState(false);
-    const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+const navLinks = [
+    { name: 'About', href: '#about' },
+    { name: 'Tools', href: '#tools' },
+    { name: 'Works', href: '#works' },
+    { name: 'Contact', href: '#contact' },
+];
+
+const Navbar = () => {
+    const [scrolled, setScrolled] = useState(false);
+    const [mobileOpen, setMobileOpen] = useState(false);
+    const [activeSection, setActiveSection] = useState('');
+
+    const [modalActive, setModalActive] = useState(false);
 
     useEffect(() => {
-        const handleScroll = () => setIsScrolled(window.scrollY > 50);
+        const checkModal = () => {
+            setModalActive(document.body.classList.contains('modal-open'));
+        };
+        const observer = new MutationObserver(checkModal);
+        observer.observe(document.body, { attributes: true, attributeFilter: ['class'] });
+        return () => observer.disconnect();
+    }, []);
+
+    useEffect(() => {
+        const handleScroll = () => {
+            setScrolled(window.scrollY > 30);
+
+            const sections = ['works', 'tools', 'about', 'contact'];
+            const current = sections.find((section) => {
+                const el = document.getElementById(section);
+                if (el) {
+                    const rect = el.getBoundingClientRect();
+                    return rect.top <= 200 && rect.bottom >= 200;
+                }
+                return false;
+            });
+            if (current) setActiveSection(current);
+        };
+
         window.addEventListener('scroll', handleScroll);
         return () => window.removeEventListener('scroll', handleScroll);
     }, []);
 
-    const navLinks = [
-        { name: 'Work', href: '#projects' },
-        { name: 'Skills', href: '#skills' },
-        { name: 'Experience', href: '#experience' },
-        { name: 'Achievements', href: '#achievements' },
-        { name: 'About', href: '#about' },
-        { name: 'Resume', href: '/K MODHA VIGNESH RESUME.pdf', external: true },
-    ];
+    const scrollTo = (e, href) => {
+        e.preventDefault();
+        setMobileOpen(false);
+        if (href === '#') {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            return;
+        }
+        const target = document.querySelector(href);
+        if (target) {
+            target.scrollIntoView({ behavior: 'smooth' });
+        }
+    };
 
     return (
-        <motion.nav
-            initial={{ y: -100 }}
-            animate={{ y: 0 }}
-            transition={{ duration: 0.6 }}
-            className="fixed w-full"
-            style={{
-                top: 0,
-                left: 0,
-                zIndex: 100,
-                padding: isScrolled ? '8px 0' : '12px 0',
-                background: isScrolled ? 'var(--bg-primary)' : 'transparent',
-                backdropFilter: isScrolled ? 'blur(20px)' : 'none',
-                opacity: isScrolled ? 0.95 : 1,
-                borderBottom: isScrolled ? '1px solid var(--border)' : 'none',
-                transition: 'var(--transition)'
-            }}
-        >
-            <div className="container flex items-center justify-between">
-                {/* Logo */}
-                <a href="#" className="flex items-center gap-3" style={{ fontFamily: 'var(--font-display)', fontWeight: 700, fontSize: '1.125rem', color: 'var(--text-primary)' }}>
-                    <div style={{
-                        width: 32,
-                        height: 32,
-                        borderRadius: 10,
-                        overflow: 'hidden',
-                        background: 'var(--bg-secondary)',
-                        border: '1px solid var(--border)'
-                    }}>
-                        <img src={profileImg} alt="Vignesh" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
-                    </div>
-                    Vignesh
-                </a>
+        <>
+            <motion.header
+                className="site-header"
+                initial={{ y: -60, opacity: 0 }}
+                animate={{
+                    y: modalActive ? -100 : 0,
+                    opacity: modalActive ? 0 : 1,
+                }}
+                transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+                style={{
+                    position: 'fixed',
+                    top: '20px',
+                    left: 0,
+                    right: 0,
+                    zIndex: 9999,
+                    display: 'flex',
+                    justifyContent: 'center',
+                    alignItems: 'center',
+                    pointerEvents: modalActive ? 'none' : 'auto',
+                    padding: '0 16px',
+                }}
+            >
+                {/* ── Apple Liquid Glass Pill Container ── */}
+                <div
+                    className="glass-navbar"
+                    style={{
+                        position: 'relative',
+                        width: 'fit-content',
+                        maxWidth: 'min(94vw, 840px)',
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'space-between',
+                        gap: 'clamp(14px, 2.5vw, 36px)',
+                        padding: '7px 8px 7px 18px',
+                        borderRadius: '9999px',
+                        pointerEvents: 'auto',
 
-                {/* Desktop Nav */}
-                <div className="hidden md:flex items-center gap-4">
-                    {navLinks.map((link) => (
-                        <a
-                            key={link.name}
-                            href={link.href}
-                            target={link.external ? "_blank" : "_self"}
-                            rel={link.external ? "noopener noreferrer" : ""}
-                            style={{
-                                fontSize: '0.875rem',
-                                fontWeight: 500,
-                                color: 'var(--text-secondary)',
-                                transition: 'var(--transition)'
-                            }}
-                            onMouseEnter={(e) => e.target.style.color = 'var(--text-primary)'}
-                            onMouseLeave={(e) => e.target.style.color = 'var(--text-secondary)'}
-                        >
-                            {link.name}
-                        </a>
-                    ))}
+                        /* Apple Premium Light Frosted Glass */
+                        background: 'linear-gradient(180deg, rgba(255, 255, 255, 0.88) 0%, rgba(255, 255, 255, 0.68) 100%)',
+                        backdropFilter: 'blur(56px) saturate(180%) contrast(200%)',
+                        WebkitBackdropFilter: 'blur(56px) saturate(180%) contrast(200%)',
 
-                    <div className="flex items-center gap-4 pl-4" style={{ borderLeft: '1px solid var(--border)' }}>
-                        {/* Theme Toggle */}
-                        <motion.button
-                            whileTap={{ scale: 0.9 }}
-                            onClick={toggleTheme}
-                            style={{
-                                width: 40,
-                                height: 40,
-                                borderRadius: '50%',
-                                display: 'flex',
-                                alignItems: 'center',
-                                justifyCenter: 'center',
-                                background: 'var(--bg-secondary)',
-                                border: '1px solid var(--border)',
-                                color: 'var(--text-primary)',
-                                overflow: 'hidden',
-                                position: 'relative'
-                            }}
-                        >
-                            <div style={{
-                                width: '100%',
-                                height: '200%',
-                                display: 'flex',
-                                flexDirection: 'column',
-                                alignItems: 'center',
-                                justifyContent: 'space-around',
-                                transition: 'transform 0.5s var(--ease-out)',
-                                transform: theme === 'light' ? 'translateY(25%)' : 'translateY(-25%)'
-                            }}>
-                                <Sun size={18} />
-                                <Moon size={18} />
-                            </div>
-                        </motion.button>
+                        border: '1px solid rgba(0, 0, 0, 0.08)',
+                        borderTop: '1px solid rgba(255, 255, 255, 0.95)',
+                        borderBottom: '1px solid rgba(0, 0, 0, 0.06)',
 
-                        <a href="#contact" className="btn btn-primary" style={{ padding: '8px 16px', fontSize: '0.7rem' }}>
-                            Contact
-                        </a>
-                    </div>
-                </div>
-
-                {/* Mobile Menu Button */}
-                <div className="flex items-center gap-2 md:hidden">
-                    <button
-                        onClick={toggleTheme}
-                        style={{ color: 'var(--text-primary)', padding: 8 }}
-                    >
-                        {theme === 'light' ? <Moon size={20} /> : <Sun size={20} />}
-                    </button>
-                    <button
-                        onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-                        style={{ color: 'var(--text-primary)', padding: 8 }}
-                    >
-                        {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
-                    </button>
-                </div>
-            </div>
-
-            {/* Mobile Menu */}
-            <AnimatePresence>
-                {isMobileMenuOpen && (
-                    <motion.div
-                        initial={{ opacity: 0, height: 0 }}
-                        animate={{ opacity: 1, height: 'auto' }}
-                        exit={{ opacity: 0, height: 0 }}
+                        boxShadow: scrolled
+                            ? '0 20px 40px -10px rgba(0, 0, 0, 0.12), 0 4px 12px rgba(0, 0, 0, 0.06), inset 0 1px 1px 0 rgba(255, 255, 255, 1)'
+                            : '0 14px 32px -10px rgba(0, 0, 0, 0.08), 0 2px 8px rgba(0, 0, 0, 0.04), inset 0 1px 1px 0 rgba(255, 255, 255, 1)',
+                        transition: 'all 0.35s cubic-bezier(0.16, 1, 0.3, 1)',
+                    }}
+                >
+                    {/* ── Left: Logo & Brand ── */}
+                    <a
+                        href="#"
+                        onClick={(e) => scrollTo(e, '#')}
                         style={{
-                            background: 'var(--bg-secondary)',
-                            borderTop: '1px solid var(--border)',
-                            overflow: 'hidden'
+                            display: 'flex',
+                            alignItems: 'center',
+                            gap: '10px',
+                            textDecoration: 'none',
+                            color: '#111111',
+                            userSelect: 'none',
+                            paddingRight: '6px',
                         }}
                     >
-                        <div className="container" style={{ padding: '32px 24px' }}>
-                            <div className="flex flex-col gap-6">
-                                {navLinks.map((link) => (
-                                    <a
-                                        key={link.name}
-                                        href={link.href}
-                                        target={link.external ? "_blank" : "_self"}
-                                        rel={link.external ? "noopener noreferrer" : ""}
-                                        onClick={() => setIsMobileMenuOpen(false)}
-                                        style={{
-                                            fontSize: '1.5rem',
-                                            fontWeight: 600,
-                                            fontFamily: 'var(--font-display)',
-                                            color: 'var(--text-primary)'
-                                        }}
-                                    >
-                                        {link.name}
-                                    </a>
-                                ))}
-                                <a href="#contact" className="btn btn-primary w-full" style={{ marginTop: 16 }}>
-                                    Get in Touch
-                                </a>
-                            </div>
+                        {/* Sparkle Icon badge in black */}
+                        <div
+                            style={{
+                                width: '30px',
+                                height: '30px',
+                                borderRadius: '9px',
+                                background: '#111111',
+                                display: 'flex',
+                                alignItems: 'center',
+                                justifyContent: 'center',
+                                flexShrink: 0,
+                                boxShadow: '0 2px 8px rgba(0, 0, 0, 0.15)',
+                                transition: 'transform 0.3s cubic-bezier(0.16, 1, 0.3, 1)',
+                            }}
+                            className="logo-icon"
+                        >
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="#ffffff">
+                                <path d="M12 0C12 6.627 6.627 12 0 12C6.627 12 12 17.373 12 24C12 17.373 17.373 12 24 12C17.373 12 12 6.627 12 0Z" />
+                            </svg>
                         </div>
+
+                        {/* Brand Name */}
+                        <div style={{ display: 'flex', alignItems: 'center', gap: '7px' }}>
+                            <span
+                                style={{
+                                    fontFamily: "'Inter', -apple-system, BlinkMacSystemFont, sans-serif",
+                                    fontSize: '1.08rem',
+                                    fontWeight: 700,
+                                    letterSpacing: '-0.02em',
+                                    color: '#111111',
+                                }}
+                            >
+                                Vicky
+                            </span>
+                            <span
+                                style={{
+                                    fontFamily: "'Inter', sans-serif",
+                                    fontSize: '0.65rem',
+                                    fontWeight: 700,
+                                    letterSpacing: '0.08em',
+                                    textTransform: 'uppercase',
+                                    color: '#cc1100',
+                                    background: 'rgba(204, 17, 0, 0.08)',
+                                    border: '1px solid rgba(204, 17, 0, 0.18)',
+                                    padding: '2px 7px',
+                                    borderRadius: '100px',
+                                }}
+                            >
+                                Editor
+                            </span>
+                        </div>
+                    </a>
+
+                    {/* ── Center: Desktop Nav Links ── */}
+                    <nav
+                        className="desktop-nav"
+                        style={{
+                            display: 'flex',
+                            alignItems: 'center',
+                            gap: 'clamp(6px, 1.5vw, 20px)',
+                        }}
+                    >
+                        {navLinks.map((link) => (
+                            <a
+                                key={link.name}
+                                href={link.href}
+                                onClick={(e) => scrollTo(e, link.href)}
+                                className="nav-link"
+                                style={{
+                                    fontFamily: "'Inter', sans-serif",
+                                    fontSize: '0.88rem',
+                                    fontWeight: 500,
+                                    color: '#333336',
+                                    textDecoration: 'none',
+                                    padding: '6px 14px',
+                                    borderRadius: '100px',
+                                    transition: 'all 0.22s ease',
+                                    letterSpacing: '-0.01em',
+                                }}
+                            >
+                                {link.name}
+                            </a>
+                        ))}
+                    </nav>
+
+                    {/* ── Right: CTA Button + Mobile Toggle ── */}
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                        {/* Get Started Black Pill Button */}
+                        <motion.a
+                            href="#contact"
+                            onClick={(e) => scrollTo(e, '#contact')}
+                            whileHover={{ scale: 1.02 }}
+                            whileTap={{ scale: 0.98 }}
+                            className="get-started-btn"
+                            style={{
+                                display: 'inline-flex',
+                                alignItems: 'center',
+                                gap: '6px',
+                                background: '#111111',
+                                color: '#ffffff',
+                                padding: '9px 20px',
+                                borderRadius: '9999px',
+                                textDecoration: 'none',
+                                fontFamily: "'Inter', sans-serif",
+                                fontSize: '0.88rem',
+                                fontWeight: 600,
+                                letterSpacing: '-0.01em',
+                                boxShadow: '0 4px 14px rgba(0, 0, 0, 0.18)',
+                                whiteSpace: 'nowrap',
+                                transition: 'all 0.25s cubic-bezier(0.16, 1, 0.3, 1)',
+                            }}
+                        >
+                            <span>Let's Talk</span>
+                            <ArrowUpRight size={16} strokeWidth={2.4} />
+                        </motion.a>
+
+                        {/* Mobile Menu Toggle Button */}
+                        <button
+                            type="button"
+                            onClick={() => setMobileOpen(!mobileOpen)}
+                            className="mobile-toggle"
+                            aria-label="Toggle Navigation Menu"
+                            style={{
+                                display: 'none',
+                                alignItems: 'center',
+                                justifyContent: 'center',
+                                width: '36px',
+                                height: '36px',
+                                borderRadius: '50%',
+                                background: 'rgba(0, 0, 0, 0.05)',
+                                border: '1px solid rgba(0, 0, 0, 0.08)',
+                                color: '#111111',
+                                cursor: 'pointer',
+                                padding: 0,
+                            }}
+                        >
+                            {mobileOpen ? <X size={18} /> : <Menu size={18} />}
+                        </button>
+                    </div>
+                </div>
+            </motion.header>
+
+            {/* ── Mobile Navigation Drawer ── */}
+            <AnimatePresence>
+                {mobileOpen && (
+                    <motion.div
+                        initial={{ opacity: 0, y: -15, scale: 0.95 }}
+                        animate={{ opacity: 1, y: 0, scale: 1 }}
+                        exit={{ opacity: 0, y: -15, scale: 0.95 }}
+                        transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
+                        style={{
+                            position: 'fixed',
+                            top: '80px',
+                            left: '16px',
+                            right: '16px',
+                            zIndex: 9998,
+                            margin: '0 auto',
+                            maxWidth: '400px',
+                            background: 'rgba(255, 255, 255, 0.95)',
+                            backdropFilter: 'blur(28px) saturate(180%)',
+                            WebkitBackdropFilter: 'blur(28px) saturate(180%)',
+                            border: '1px solid rgba(0, 0, 0, 0.08)',
+                            borderRadius: '24px',
+                            padding: '16px',
+                            boxShadow: '0 24px 50px rgba(0, 0, 0, 0.12), inset 0 1px 1px rgba(255, 255, 255, 1)',
+                            display: 'flex',
+                            flexDirection: 'column',
+                            gap: '8px',
+                        }}
+                    >
+                        {navLinks.map((link) => (
+                            <a
+                                key={link.name}
+                                href={link.href}
+                                onClick={(e) => scrollTo(e, link.href)}
+                                style={{
+                                    fontFamily: "'Inter', sans-serif",
+                                    fontSize: '0.95rem',
+                                    fontWeight: 500,
+                                    color: '#111111',
+                                    textDecoration: 'none',
+                                    padding: '11px 16px',
+                                    borderRadius: '14px',
+                                    background: 'rgba(0, 0, 0, 0.03)',
+                                    display: 'flex',
+                                    alignItems: 'center',
+                                    justifyContent: 'space-between',
+                                    transition: 'all 0.2s ease',
+                                }}
+                                onMouseEnter={(e) => {
+                                    e.currentTarget.style.background = 'rgba(0, 0, 0, 0.06)';
+                                }}
+                                onMouseLeave={(e) => {
+                                    e.currentTarget.style.background = 'rgba(0, 0, 0, 0.03)';
+                                }}
+                            >
+                                <span>{link.name}</span>
+                                <ArrowUpRight size={16} opacity={0.6} />
+                            </a>
+                        ))}
                     </motion.div>
                 )}
             </AnimatePresence>
-        </motion.nav>
+
+            {/* Embedded styles for hover effects and media queries */}
+            <style>{`
+                .nav-link:hover {
+                    color: #000000 !important;
+                    background: rgba(0, 0, 0, 0.06) !important;
+                }
+
+                .get-started-btn:hover {
+                    box-shadow: 0 6px 22px rgba(0, 0, 0, 0.3) !important;
+                    transform: translateY(-1px);
+                }
+
+                .glass-navbar:hover .logo-icon {
+                    transform: rotate(90deg);
+                }
+
+                @media (max-width: 768px) {
+                    .desktop-nav {
+                        display: none !important;
+                    }
+                    .mobile-toggle {
+                        display: inline-flex !important;
+                    }
+                    .glass-navbar {
+                        padding: 6px 8px 6px 14px !important;
+                        width: calc(100% - 16px) !important;
+                    }
+                    .get-started-btn {
+                        padding: 7px 14px !important;
+                        font-size: 0.82rem !important;
+                    }
+                }
+            `}</style>
+        </>
     );
 };
 
