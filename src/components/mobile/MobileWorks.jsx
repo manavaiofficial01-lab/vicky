@@ -2,6 +2,7 @@ import React, { useRef, useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Play, Pause, Volume2, VolumeX, X, LayoutGrid, Sparkles, Film, Smartphone, ArrowUpRight } from 'lucide-react';
 import AOS from 'aos';
+import { useViewportVideo, getPreviewVideoSrc } from '../../utils/useViewportVideo';
 
 /* ── 3 Landscape SAAS Explainer Videos (16:9 Widescreen) ── */
 const saasVideos = [
@@ -105,17 +106,20 @@ const verticalVideos = [
 const allProjectsList = [...saasVideos, ...verticalVideos];
 
 /* ── Mobile 16:9 Video Card ── */
-const MobileLandscapeCard = ({ video, onSelect }) => {
+const MobileLandscapeCard = ({ video, onSelect, autoPlayOnVisible = true, pausedByModal = false }) => {
+    const cardRef = useRef(null);
     const videoRef = useRef(null);
 
-    useEffect(() => {
-        if (videoRef.current) {
-            videoRef.current.play().catch(() => {});
-        }
-    }, []);
+    useViewportVideo(cardRef, videoRef, {
+        enabled: autoPlayOnVisible,
+        paused: pausedByModal,
+        threshold: 0.45,
+        rootMargin: '0px',
+    });
 
     return (
         <div
+            ref={cardRef}
             onClick={() => onSelect(video)}
             style={{
                 width: '100%',
@@ -131,7 +135,7 @@ const MobileLandscapeCard = ({ video, onSelect }) => {
         >
             <video
                 ref={videoRef}
-                src={video.src}
+                src={getPreviewVideoSrc(video.src)}
                 muted
                 loop
                 playsInline
@@ -164,8 +168,7 @@ const MobileLandscapeCard = ({ video, onSelect }) => {
                     width: '44px',
                     height: '44px',
                     borderRadius: '50%',
-                    background: 'rgba(255, 255, 255, 0.9)',
-                    backdropFilter: 'blur(8px)',
+                    background: 'rgba(255, 255, 255, 0.94)',
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'center',
@@ -217,17 +220,20 @@ const MobileLandscapeCard = ({ video, onSelect }) => {
 };
 
 /* ── Mobile 9:16 Vertical Card ── */
-const MobileVerticalCard = ({ video, onSelect }) => {
+const MobileVerticalCard = ({ video, onSelect, autoPlayOnVisible = true, pausedByModal = false }) => {
+    const cardRef = useRef(null);
     const videoRef = useRef(null);
 
-    useEffect(() => {
-        if (videoRef.current) {
-            videoRef.current.play().catch(() => {});
-        }
-    }, []);
+    useViewportVideo(cardRef, videoRef, {
+        enabled: autoPlayOnVisible,
+        paused: pausedByModal,
+        threshold: 0.45,
+        rootMargin: '0px',
+    });
 
     return (
         <div
+            ref={cardRef}
             onClick={() => onSelect(video)}
             style={{
                 width: '100%',
@@ -243,7 +249,7 @@ const MobileVerticalCard = ({ video, onSelect }) => {
         >
             <video
                 ref={videoRef}
-                src={video.src}
+                src={getPreviewVideoSrc(video.src)}
                 muted
                 loop
                 playsInline
@@ -274,8 +280,7 @@ const MobileVerticalCard = ({ video, onSelect }) => {
                     left: '8px',
                     padding: '3px 8px',
                     borderRadius: '100px',
-                    background: 'rgba(255, 255, 255, 0.92)',
-                    backdropFilter: 'blur(8px)',
+                    background: 'rgba(255, 255, 255, 0.94)',
                     fontFamily: "'Inter', sans-serif",
                     fontSize: '0.58rem',
                     fontWeight: 500,
@@ -296,8 +301,7 @@ const MobileVerticalCard = ({ video, onSelect }) => {
                     width: '36px',
                     height: '36px',
                     borderRadius: '50%',
-                    background: 'rgba(255, 255, 255, 0.88)',
-                    backdropFilter: 'blur(8px)',
+                    background: 'rgba(255, 255, 255, 0.92)',
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'center',
@@ -726,6 +730,7 @@ const MobileAllProjectsModal = ({ isOpen, onClose, onSelectVideo }) => {
                                     <MobileLandscapeCard
                                         key={video.id}
                                         video={video}
+                                        autoPlayOnVisible={false}
                                         onSelect={(v) => {
                                             onClose();
                                             onSelectVideo(v);
@@ -768,6 +773,7 @@ const MobileAllProjectsModal = ({ isOpen, onClose, onSelectVideo }) => {
                                     <MobileVerticalCard
                                         key={video.id}
                                         video={video}
+                                        autoPlayOnVisible={false}
                                         onSelect={(v) => {
                                             onClose();
                                             onSelectVideo(v);
@@ -823,18 +829,6 @@ const MobileWorks = () => {
                 overflow: 'hidden',
             }}
         >
-            {/* Grain Texture */}
-            <div
-                style={{
-                    position: 'absolute',
-                    inset: 0,
-                    zIndex: 0,
-                    pointerEvents: 'none',
-                    opacity: 0.35,
-                    backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.22'/%3E%3C/svg%3E")`,
-                }}
-            />
-
             <div style={{ position: 'relative', zIndex: 1 }}>
                 {/* Header */}
                 <div data-aos="fade-up" style={{ marginBottom: '24px' }}>
@@ -961,6 +955,7 @@ const MobileWorks = () => {
                                     <div key={video.id} data-aos="fade-up" data-aos-delay={idx * 60}>
                                         <MobileLandscapeCard
                                             video={video}
+                                            pausedByModal={selectedVideo !== null || allProjectsOpen}
                                             onSelect={setSelectedVideo}
                                         />
                                     </div>
@@ -1006,6 +1001,7 @@ const MobileWorks = () => {
                                     <div key={video.id} data-aos="fade-up" data-aos-delay={(idx % 2) * 80}>
                                         <MobileVerticalCard
                                             video={video}
+                                            pausedByModal={selectedVideo !== null || allProjectsOpen}
                                             onSelect={setSelectedVideo}
                                         />
                                     </div>

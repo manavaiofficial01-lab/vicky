@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import About from './components/About';
+import CreativeRoleShowcase from './components/CreativeRoleShowcase';
 import Works from './components/Works';
 import Contact from './components/Contact';
 import Tools from './components/Tools';
@@ -14,19 +15,21 @@ function DesktopApp() {
       <Navbar />
       <main style={{ position: 'relative', width: '100%' }}>
         <Hero />
-        <About />
-        <Tools />
-        {/* Section 4: Unified Works, Contact & Footer Sheet (Normal Continuous Scroll) */}
+        {/* Unified Content Sheet: slides over Hero once, then flows continuously */}
         <div
           style={{
             position: 'relative',
-            zIndex: 20,
+            zIndex: 10,
             background: '#ffffff',
             borderRadius: 'clamp(32px, 5vw, 56px) clamp(32px, 5vw, 56px) 0 0',
             borderTop: '1px solid rgba(0, 0, 0, 0.08)',
             boxShadow: '0 -30px 80px -10px rgba(0, 0, 0, 0.16), 0 -10px 30px rgba(0, 0, 0, 0.08)',
+            overflowX: 'clip',
           }}
         >
+          <About />
+          <CreativeRoleShowcase />
+          <Tools />
           <Works />
           <Contact />
         </div>

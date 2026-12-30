@@ -1,6 +1,7 @@
 import React, { useRef, useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Play, Pause, Volume2, VolumeX, X, ChevronLeft, ChevronRight, Monitor, Smartphone, LayoutGrid, ArrowUpRight, Sparkles } from 'lucide-react';
+import { useViewportVideo, getPreviewVideoSrc } from '../utils/useViewportVideo';
 
 /* ── 3 Landscape SAAS Explainer Videos (16:9 Widescreen) ── */
 const saasVideos = [
@@ -102,18 +103,16 @@ const verticalVideos = [
 ];
 
 /* ── 16:9 Landscape Card Component (SAAS Explainers) ── */
-const LandscapeCard = ({ video, onSelect }) => {
+const LandscapeCard = ({ video, onSelect, pausedByModal }) => {
+    const cardRef = useRef(null);
     const videoRef = useRef(null);
     const [isHovered, setIsHovered] = useState(false);
 
-    useEffect(() => {
-        if (videoRef.current) {
-            videoRef.current.play().catch(() => {});
-        }
-    }, []);
+    useViewportVideo(cardRef, videoRef, { paused: pausedByModal, threshold: 0.1 });
 
     return (
         <div
+            ref={cardRef}
             className="landscape-card"
             onClick={() => onSelect(video)}
             onMouseEnter={() => setIsHovered(true)}
@@ -139,8 +138,7 @@ const LandscapeCard = ({ video, onSelect }) => {
             {/* Background looping video */}
             <video
                 ref={videoRef}
-                src={video.src}
-                autoPlay
+                src={getPreviewVideoSrc(video.src)}
                 playsInline
                 muted
                 loop
@@ -150,8 +148,6 @@ const LandscapeCard = ({ video, onSelect }) => {
                     height: '100%',
                     objectFit: 'cover',
                     display: 'block',
-                    filter: isHovered ? 'brightness(1.06)' : 'brightness(0.97)',
-                    transition: 'filter 0.3s ease',
                 }}
             />
 
@@ -167,15 +163,14 @@ const LandscapeCard = ({ video, onSelect }) => {
                     width: '58px',
                     height: '58px',
                     borderRadius: '50%',
-                    background: 'rgba(0, 0, 0, 0.72)',
-                    backdropFilter: 'blur(12px)',
+                    background: 'rgba(10, 10, 12, 0.78)',
                     border: '1px solid rgba(255, 255, 255, 0.35)',
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'center',
                     opacity: isHovered ? 1 : 0,
-                    transition: 'all 0.3s cubic-bezier(0.16, 1, 0.3, 1)',
-                    boxShadow: '0 0 30px rgba(204, 17, 0, 0.65)',
+                    transition: 'opacity 0.25s ease',
+                    boxShadow: '0 0 24px rgba(204, 17, 0, 0.5)',
                 }}
             >
                 <Play size={24} fill="#ffffff" color="#ffffff" style={{ marginLeft: '3px' }} />
@@ -202,8 +197,7 @@ const LandscapeCard = ({ video, onSelect }) => {
                         display: 'inline-flex',
                         alignItems: 'center',
                         gap: '7px',
-                        background: 'rgba(0, 0, 0, 0.65)',
-                        backdropFilter: 'blur(10px)',
+                        background: 'rgba(12, 12, 14, 0.78)',
                         border: '1px solid rgba(255, 255, 255, 0.16)',
                         borderRadius: '100px',
                         padding: '5px 12px',
@@ -258,18 +252,16 @@ const LandscapeCard = ({ video, onSelect }) => {
 };
 
 /* ── 9:16 Vertical Card Component (Reels & Motion Graphics) ── */
-const VerticalCard = ({ video, onSelect }) => {
+const VerticalCard = ({ video, onSelect, pausedByModal }) => {
+    const cardRef = useRef(null);
     const videoRef = useRef(null);
     const [isHovered, setIsHovered] = useState(false);
 
-    useEffect(() => {
-        if (videoRef.current) {
-            videoRef.current.play().catch(() => {});
-        }
-    }, []);
+    useViewportVideo(cardRef, videoRef, { paused: pausedByModal, threshold: 0.1, rootMargin: '20px' });
 
     return (
         <div
+            ref={cardRef}
             className="marquee-card"
             onClick={() => onSelect(video)}
             onMouseEnter={() => setIsHovered(true)}
@@ -295,8 +287,7 @@ const VerticalCard = ({ video, onSelect }) => {
         >
             <video
                 ref={videoRef}
-                src={video.src}
-                autoPlay
+                src={getPreviewVideoSrc(video.src)}
                 playsInline
                 muted
                 loop
@@ -306,8 +297,6 @@ const VerticalCard = ({ video, onSelect }) => {
                     height: '100%',
                     objectFit: 'cover',
                     display: 'block',
-                    filter: isHovered ? 'brightness(1.06)' : 'brightness(0.97)',
-                    transition: 'filter 0.3s ease',
                 }}
             />
 
@@ -323,15 +312,14 @@ const VerticalCard = ({ video, onSelect }) => {
                     width: '56px',
                     height: '56px',
                     borderRadius: '50%',
-                    background: 'rgba(0, 0, 0, 0.72)',
-                    backdropFilter: 'blur(12px)',
+                    background: 'rgba(10, 10, 12, 0.78)',
                     border: '1px solid rgba(255, 255, 255, 0.35)',
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'center',
                     opacity: isHovered ? 1 : 0,
-                    transition: 'all 0.3s cubic-bezier(0.16, 1, 0.3, 1)',
-                    boxShadow: '0 0 30px rgba(204, 17, 0, 0.6)',
+                    transition: 'opacity 0.25s ease',
+                    boxShadow: '0 0 24px rgba(204, 17, 0, 0.5)',
                 }}
             >
                 <Play size={24} fill="#ffffff" color="#ffffff" style={{ marginLeft: '3px' }} />
@@ -358,8 +346,7 @@ const VerticalCard = ({ video, onSelect }) => {
                         display: 'inline-flex',
                         alignItems: 'center',
                         gap: '7px',
-                        background: 'rgba(0, 0, 0, 0.65)',
-                        backdropFilter: 'blur(10px)',
+                        background: 'rgba(12, 12, 14, 0.78)',
                         border: '1px solid rgba(255, 255, 255, 0.16)',
                         borderRadius: '100px',
                         padding: '5px 12px',
@@ -801,6 +788,7 @@ const VideoModal = ({ videoList, activeIndex, onClose, onNavigate }) => {
 
 /* ── Modal Video Card Component (Proper Aspect Ratio & Alignment) ── */
 const ModalVideoCard = ({ video, allVideos, onSelectVideo }) => {
+    const videoRef = useRef(null);
     const isLandscape = video.aspect === '16/9';
     return (
         <div
@@ -819,15 +807,17 @@ const ModalVideoCard = ({ video, allVideos, onSelectVideo }) => {
             onMouseEnter={(e) => {
                 e.currentTarget.style.transform = 'translateY(-5px) scale(1.02)';
                 e.currentTarget.style.boxShadow = '0 18px 36px -8px rgba(0, 0, 0, 0.2), 0 0 0 2px #cc1100';
+                if (videoRef.current) videoRef.current.play().catch(() => {});
             }}
             onMouseLeave={(e) => {
                 e.currentTarget.style.transform = 'translateY(0) scale(1)';
                 e.currentTarget.style.boxShadow = '0 8px 24px -6px rgba(0, 0, 0, 0.08)';
+                if (videoRef.current && !videoRef.current.paused) videoRef.current.pause();
             }}
         >
             <video
-                src={video.src}
-                autoPlay
+                ref={videoRef}
+                src={getPreviewVideoSrc(video.src)}
                 playsInline
                 muted
                 loop
@@ -847,8 +837,7 @@ const ModalVideoCard = ({ video, allVideos, onSelectVideo }) => {
                     top: '12px',
                     left: '12px',
                     zIndex: 2,
-                    background: 'rgba(0, 0, 0, 0.65)',
-                    backdropFilter: 'blur(8px)',
+                    background: 'rgba(12, 12, 14, 0.78)',
                     borderRadius: '100px',
                     padding: '4px 10px',
                     fontFamily: "'Inter', sans-serif",
@@ -1341,6 +1330,8 @@ const Works = () => {
                     width: max-content;
                     animation: infiniteScrollSlow 55s linear infinite;
                     will-change: transform;
+                    transform: translate3d(0, 0, 0);
+                    backface-visibility: hidden;
                 }
 
                 .infinite-marquee-container:hover .infinite-marquee-track {
@@ -1359,18 +1350,6 @@ const Works = () => {
                 }
             `}</style>
 
-            {/* Grain background texture */}
-            <div
-                style={{
-                    position: 'absolute',
-                    inset: 0,
-                    zIndex: 0,
-                    pointerEvents: 'none',
-                    opacity: 0.45,
-                    backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.18'/%3E%3C/svg%3E")`,
-                }}
-            />
-
             {/* Subtle atmospheric ambient glow */}
             <div
                 style={{
@@ -1380,8 +1359,7 @@ const Works = () => {
                     transform: 'translateX(-50%)',
                     width: '850px',
                     height: '500px',
-                    background: 'radial-gradient(ellipse at center, rgba(204, 17, 0, 0.05) 0%, transparent 75%)',
-                    filter: 'blur(90px)',
+                    background: 'radial-gradient(ellipse at center, rgba(204, 17, 0, 0.04) 0%, transparent 72%)',
                     zIndex: 0,
                     pointerEvents: 'none',
                 }}
@@ -1468,12 +1446,11 @@ const Works = () => {
                             display: 'inline-flex',
                             alignItems: 'center',
                             gap: '8px',
-                            background: 'rgba(255, 255, 255, 0.85)',
+                            background: 'rgba(255, 255, 255, 0.96)',
                             padding: '6px',
                             borderRadius: '100px',
                             border: '1px solid rgba(0, 0, 0, 0.08)',
                             boxShadow: '0 4px 16px rgba(0, 0, 0, 0.05)',
-                            backdropFilter: 'blur(16px)',
                             flexWrap: 'wrap',
                             justifyContent: 'center',
                         }}
@@ -1649,6 +1626,7 @@ const Works = () => {
                                 <LandscapeCard
                                     key={video.id}
                                     video={video}
+                                    pausedByModal={Boolean(modalData || isAllProjectsOpen)}
                                     onSelect={() => openModal(video, saasVideos)}
                                 />
                             ))}
@@ -1761,6 +1739,7 @@ const Works = () => {
                                     <VerticalCard
                                         key={`${video.id}-${idx}`}
                                         video={video}
+                                        pausedByModal={Boolean(modalData || isAllProjectsOpen)}
                                         onSelect={() => openModal(video, verticalVideos)}
                                     />
                                 ))}

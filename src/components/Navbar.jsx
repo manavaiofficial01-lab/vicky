@@ -12,7 +12,6 @@ const navLinks = [
 const Navbar = () => {
     const [scrolled, setScrolled] = useState(false);
     const [mobileOpen, setMobileOpen] = useState(false);
-    const [activeSection, setActiveSection] = useState('');
 
     const [modalActive, setModalActive] = useState(false);
 
@@ -27,21 +26,12 @@ const Navbar = () => {
 
     useEffect(() => {
         const handleScroll = () => {
-            setScrolled(window.scrollY > 30);
-
-            const sections = ['works', 'tools', 'about', 'contact'];
-            const current = sections.find((section) => {
-                const el = document.getElementById(section);
-                if (el) {
-                    const rect = el.getBoundingClientRect();
-                    return rect.top <= 200 && rect.bottom >= 200;
-                }
-                return false;
-            });
-            if (current) setActiveSection(current);
+            const nextScrolled = window.scrollY > 30;
+            setScrolled((prev) => (prev === nextScrolled ? prev : nextScrolled));
         };
 
-        window.addEventListener('scroll', handleScroll);
+        handleScroll();
+        window.addEventListener('scroll', handleScroll, { passive: true });
         return () => window.removeEventListener('scroll', handleScroll);
     }, []);
 
@@ -91,15 +81,15 @@ const Navbar = () => {
                         display: 'flex',
                         alignItems: 'center',
                         justifyContent: 'space-between',
-                        gap: 'clamp(14px, 2.5vw, 36px)',
-                        padding: '7px 8px 7px 18px',
+                        gap: 'clamp(10px, 2vw, 24px)',
+                        padding: '7px 8px 7px 14px',
                         borderRadius: '9999px',
                         pointerEvents: 'auto',
 
                         /* Apple Premium Light Frosted Glass */
-                        background: 'linear-gradient(180deg, rgba(255, 255, 255, 0.88) 0%, rgba(255, 255, 255, 0.68) 100%)',
-                        backdropFilter: 'blur(56px) saturate(180%) contrast(200%)',
-                        WebkitBackdropFilter: 'blur(56px) saturate(180%) contrast(200%)',
+                        background: 'rgba(255, 255, 255, 0.88)',
+                        backdropFilter: 'blur(12px) saturate(140%)',
+                        WebkitBackdropFilter: 'blur(12px) saturate(140%)',
 
                         border: '1px solid rgba(0, 0, 0, 0.08)',
                         borderTop: '1px solid rgba(255, 255, 255, 0.95)',
@@ -111,73 +101,6 @@ const Navbar = () => {
                         transition: 'all 0.35s cubic-bezier(0.16, 1, 0.3, 1)',
                     }}
                 >
-                    {/* ── Left: Logo & Brand ── */}
-                    <a
-                        href="#"
-                        onClick={(e) => scrollTo(e, '#')}
-                        style={{
-                            display: 'flex',
-                            alignItems: 'center',
-                            gap: '10px',
-                            textDecoration: 'none',
-                            color: '#111111',
-                            userSelect: 'none',
-                            paddingRight: '6px',
-                        }}
-                    >
-                        {/* Sparkle Icon badge in black */}
-                        <div
-                            style={{
-                                width: '30px',
-                                height: '30px',
-                                borderRadius: '9px',
-                                background: '#111111',
-                                display: 'flex',
-                                alignItems: 'center',
-                                justifyContent: 'center',
-                                flexShrink: 0,
-                                boxShadow: '0 2px 8px rgba(0, 0, 0, 0.15)',
-                                transition: 'transform 0.3s cubic-bezier(0.16, 1, 0.3, 1)',
-                            }}
-                            className="logo-icon"
-                        >
-                            <svg width="16" height="16" viewBox="0 0 24 24" fill="#ffffff">
-                                <path d="M12 0C12 6.627 6.627 12 0 12C6.627 12 12 17.373 12 24C12 17.373 17.373 12 24 12C17.373 12 12 6.627 12 0Z" />
-                            </svg>
-                        </div>
-
-                        {/* Brand Name */}
-                        <div style={{ display: 'flex', alignItems: 'center', gap: '7px' }}>
-                            <span
-                                style={{
-                                    fontFamily: "'Inter', -apple-system, BlinkMacSystemFont, sans-serif",
-                                    fontSize: '1.08rem',
-                                    fontWeight: 700,
-                                    letterSpacing: '-0.02em',
-                                    color: '#111111',
-                                }}
-                            >
-                                Vicky
-                            </span>
-                            <span
-                                style={{
-                                    fontFamily: "'Inter', sans-serif",
-                                    fontSize: '0.65rem',
-                                    fontWeight: 700,
-                                    letterSpacing: '0.08em',
-                                    textTransform: 'uppercase',
-                                    color: '#cc1100',
-                                    background: 'rgba(204, 17, 0, 0.08)',
-                                    border: '1px solid rgba(204, 17, 0, 0.18)',
-                                    padding: '2px 7px',
-                                    borderRadius: '100px',
-                                }}
-                            >
-                                Editor
-                            </span>
-                        </div>
-                    </a>
-
                     {/* ── Center: Desktop Nav Links ── */}
                     <nav
                         className="desktop-nav"

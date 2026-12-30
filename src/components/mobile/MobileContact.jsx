@@ -31,7 +31,7 @@ const contactMethods = [
         id: 'linkedin',
         title: 'LinkedIn',
         value: 'Modha Vignesh K',
-        subtitle: 'View full experience at VDart & Rategle',
+        subtitle: 'View full experience at AIM, VDart & Rategle',
         href: 'https://www.linkedin.com/in/modha-vignesh-k-6a3631333/',
         actionText: 'Connect on LinkedIn',
         icon: Linkedin,
@@ -65,18 +65,6 @@ const MobileContact = () => {
                 overflow: 'hidden',
             }}
         >
-            {/* Grain Texture */}
-            <div
-                style={{
-                    position: 'absolute',
-                    inset: 0,
-                    zIndex: 0,
-                    pointerEvents: 'none',
-                    opacity: 0.35,
-                    backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.22'/%3E%3C/svg%3E")`,
-                }}
-            />
-
             {/* Toast Notification */}
             <AnimatePresence>
                 {copied && (

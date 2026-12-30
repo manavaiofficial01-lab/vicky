@@ -40,7 +40,7 @@ const Contact = () => {
             id: 'linkedin',
             title: 'LinkedIn',
             value: 'Modha Vignesh K',
-            subtitle: 'View full experience at VDart & Rategle, recommendations & resume',
+            subtitle: 'View full experience at AIM, VDart & Rategle, recommendations & resume',
             href: 'https://www.linkedin.com/in/modha-vignesh-k-6a3631333/',
             actionText: 'Connect on LinkedIn',
             icon: Linkedin,
@@ -99,18 +99,6 @@ const Contact = () => {
                 }
             `}</style>
 
-            {/* Grain texture */}
-            <div
-                style={{
-                    position: 'absolute',
-                    inset: 0,
-                    zIndex: 0,
-                    pointerEvents: 'none',
-                    opacity: 0.45,
-                    backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.18'/%3E%3C/svg%3E")`,
-                }}
-            />
-
             {/* Subtle atmospheric ambient glow */}
             <div
                 style={{
@@ -120,9 +108,8 @@ const Contact = () => {
                     transform: 'translateX(-50%)',
                     width: 'min(90vw, 800px)',
                     height: '400px',
-                    background: 'radial-gradient(circle, rgba(204, 17, 0, 0.06) 0%, transparent 70%)',
+                    background: 'radial-gradient(circle, rgba(204, 17, 0, 0.05) 0%, rgba(204, 17, 0, 0.015) 45%, transparent 72%)',
                     pointerEvents: 'none',
-                    filter: 'blur(80px)',
                     zIndex: 0,
                 }}
             />
@@ -288,7 +275,7 @@ const Contact = () => {
                                 transition={{ delay: index * 0.1, duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
                                 className="contact-card"
                                 style={{
-                                    background: 'rgba(255, 255, 255, 0.88)',
+                                    background: '#ffffff',
                                     borderRadius: '24px',
                                     border: '1px solid rgba(0, 0, 0, 0.08)',
                                     padding: 'clamp(24px, 3vw, 32px)',
@@ -296,9 +283,7 @@ const Contact = () => {
                                     flexDirection: 'column',
                                     justifyContent: 'space-between',
                                     position: 'relative',
-                                    backdropFilter: 'blur(16px)',
-                                    WebkitBackdropFilter: 'blur(16px)',
-                                    boxShadow: '0 14px 34px -8px rgba(0, 0, 0, 0.06), inset 0 1px 0 rgba(255, 255, 255, 1)',
+                                    boxShadow: '0 14px 34px -8px rgba(0, 0, 0, 0.06)',
                                 }}
                             >
                                 <div>

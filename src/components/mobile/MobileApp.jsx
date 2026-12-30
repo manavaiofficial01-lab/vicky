@@ -4,6 +4,7 @@ import 'aos/dist/aos.css';
 import MobileNavbar from './MobileNavbar';
 import MobileHero from './MobileHero';
 import MobileAbout from './MobileAbout';
+import CreativeRoleShowcase from '../CreativeRoleShowcase';
 import MobileTools from './MobileTools';
 import MobileWorks from './MobileWorks';
 import MobileContact from './MobileContact';
@@ -11,16 +12,15 @@ import MobileContact from './MobileContact';
 const MobileApp = () => {
     useEffect(() => {
         AOS.init({
-            duration: 750,
+            duration: 550,
             easing: 'ease-out-cubic',
-            once: false,
-            offset: 60,
-            delay: 40,
+            once: true,
+            offset: 40,
         });
 
         const refreshTimer = setTimeout(() => {
             AOS.refresh();
-        }, 500);
+        }, 400);
 
         return () => clearTimeout(refreshTimer);
     }, []);
@@ -34,16 +34,30 @@ const MobileApp = () => {
                 position: 'relative',
                 background: '#ffffff',
                 color: '#111111',
-                overflowX: 'hidden',
+                overflowX: 'clip',
             }}
         >
             <MobileNavbar />
-            <main style={{ position: 'relative', width: '100%', overflowX: 'hidden' }}>
+            <main style={{ position: 'relative', width: '100%', overflowX: 'clip' }}>
                 <MobileHero />
-                <MobileAbout />
-                <MobileTools />
-                <MobileWorks />
-                <MobileContact />
+                {/* Unified Content Sheet: slides over Hero once, then flows continuously */}
+                <div
+                    style={{
+                        position: 'relative',
+                        zIndex: 10,
+                        background: '#ffffff',
+                        borderRadius: '28px 28px 0 0',
+                        borderTop: '1px solid rgba(0, 0, 0, 0.08)',
+                        boxShadow: '0 -20px 60px -10px rgba(0, 0, 0, 0.14)',
+                        overflowX: 'clip',
+                    }}
+                >
+                    <MobileAbout />
+                    <CreativeRoleShowcase isMobile />
+                    <MobileTools />
+                    <MobileWorks />
+                    <MobileContact />
+                </div>
             </main>
         </div>
     );

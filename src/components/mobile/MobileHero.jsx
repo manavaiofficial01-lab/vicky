@@ -1,9 +1,14 @@
 import React from 'react';
-import { motion } from 'framer-motion';
+import { motion, useScroll, useTransform } from 'framer-motion';
 import { ArrowDown, Sparkles, Play, ArrowUpRight } from 'lucide-react';
 const profileMainImg = '/profile-main.png';
 
 const MobileHero = () => {
+    const { scrollYProgress } = useScroll();
+    const scale = useTransform(scrollYProgress, [0, 0.18], [1, 0.94]);
+    const opacity = useTransform(scrollYProgress, [0, 0.16], [1, 0.5]);
+    const y = useTransform(scrollYProgress, [0, 0.18], [0, 35]);
+
     const scrollToWorks = (e) => {
         e.preventDefault();
         const el = document.getElementById('works');
@@ -17,12 +22,14 @@ const MobileHero = () => {
     };
 
     return (
-        <section
+        <motion.section
             id="hero"
             style={{
-                position: 'relative',
+                position: 'sticky',
+                top: 0,
+                zIndex: 1,
                 width: '100%',
-                minHeight: '94vh',
+                minHeight: '100vh',
                 display: 'flex',
                 flexDirection: 'column',
                 alignItems: 'center',
@@ -33,18 +40,26 @@ const MobileHero = () => {
                 paddingRight: '16px',
                 background: '#ffffff',
                 overflow: 'hidden',
+                scale,
+                opacity,
+                y,
+                transformOrigin: 'center 40%',
+                willChange: 'transform, opacity',
+                backfaceVisibility: 'hidden',
+                WebkitBackfaceVisibility: 'hidden',
             }}
         >
             <style>{`
-                @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700;800;900&display=swap');
+                @import url('https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800;900&display=swap');
 
                 .mobile-hero-title {
-                    font-family: 'Bebas Neue', 'Impact', sans-serif;
-                    font-size: clamp(4.5rem, 21vw, 6.8rem);
-                    line-height: 0.88;
+                    font-family: 'Impact', 'Anton', sans-serif;
+                    font-weight: 400;
+                    font-size: clamp(3.8rem, 17.5vw, 5.5rem);
+                    line-height: 0.92;
                     text-transform: uppercase;
                     text-align: center;
-                    letter-spacing: -0.01em;
+                    letter-spacing: 0.01em;
                     background: linear-gradient(180deg,
                         #0a0a0a 0%,
                         #1a1a1a 45%,
@@ -70,18 +85,6 @@ const MobileHero = () => {
                 }
             `}</style>
 
-            {/* Grain Texture */}
-            <div
-                style={{
-                    position: 'absolute',
-                    inset: 0,
-                    zIndex: 1,
-                    pointerEvents: 'none',
-                    opacity: 0.4,
-                    backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.22'/%3E%3C/svg%3E")`,
-                }}
-            />
-
             {/* Atmospheric subtle radial glow */}
             <div
                 style={{
@@ -92,9 +95,8 @@ const MobileHero = () => {
                     width: '320px',
                     height: '320px',
                     borderRadius: '50%',
-                    background: 'radial-gradient(circle, rgba(204, 17, 0, 0.08) 0%, transparent 70%)',
+                    background: 'radial-gradient(circle, rgba(204, 17, 0, 0.06) 0%, rgba(204, 17, 0, 0.02) 45%, transparent 72%)',
                     pointerEvents: 'none',
-                    filter: 'blur(50px)',
                     zIndex: 1,
                 }}
             />
@@ -123,7 +125,7 @@ const MobileHero = () => {
                 }}
             >
                 <Sparkles size={12} color="#cc1100" />
-                <span>Motion & Visual Storyteller</span>
+                <span>Creative Thinking · Visual Execution</span>
             </motion.div>
 
             {/* Big Headline */}
@@ -144,15 +146,15 @@ const MobileHero = () => {
                 style={{
                     position: 'relative',
                     width: '100%',
-                    maxWidth: '340px',
-                    height: '38vh',
-                    minHeight: '270px',
-                    maxHeight: '360px',
+                    maxWidth: '390px',
+                    height: '48vh',
+                    minHeight: '320px',
+                    maxHeight: '460px',
                     display: 'flex',
                     justifyContent: 'center',
                     alignItems: 'flex-end',
                     zIndex: 3,
-                    margin: '8px 0',
+                    margin: '2px 0',
                 }}
             >
                 {/* Clean cutout of profile photo */}
@@ -162,29 +164,31 @@ const MobileHero = () => {
                     style={{
                         height: '100%',
                         width: 'auto',
+                        maxWidth: '100%',
                         objectFit: 'contain',
-                        filter: 'grayscale(100%) contrast(1.1) brightness(0.98)',
-                        WebkitMaskImage: 'linear-gradient(to top, transparent 0%, black 14%, black 100%)',
-                        maskImage: 'linear-gradient(to top, transparent 0%, black 14%, black 100%)',
+                        WebkitMaskImage: 'linear-gradient(to top, transparent 0%, black 12%, black 100%)',
+                        maskImage: 'linear-gradient(to top, transparent 0%, black 12%, black 100%)',
                     }}
                 />
 
                 {/* Floating Experience Badge */}
-                <div
+                <a
+                    href="https://aim.media/"
+                    target="_blank"
+                    rel="noopener noreferrer"
                     style={{
                         position: 'absolute',
-                        right: '8px',
-                        bottom: '30px',
+                        right: '4px',
+                        bottom: '22px',
                         padding: '8px 14px',
                         borderRadius: '16px',
-                        background: 'rgba(255, 255, 255, 0.92)',
-                        backdropFilter: 'blur(16px)',
-                        WebkitBackdropFilter: 'blur(16px)',
+                        background: 'rgba(255, 255, 255, 0.94)',
                         border: '1px solid rgba(0, 0, 0, 0.08)',
                         boxShadow: '0 8px 24px rgba(0, 0, 0, 0.1)',
                         display: 'flex',
                         flexDirection: 'column',
                         alignItems: 'flex-start',
+                        textDecoration: 'none',
                     }}
                 >
                     <span
@@ -197,7 +201,7 @@ const MobileHero = () => {
                             color: '#cc1100',
                         }}
                     >
-                        Active Pro
+                        Creative Editor
                     </span>
                     <span
                         style={{
@@ -207,9 +211,9 @@ const MobileHero = () => {
                             color: '#111111',
                         }}
                     >
-                        VDart & Rategle
+                        AIM · Full-time
                     </span>
-                </div>
+                </a>
             </motion.div>
 
             {/* Bottom Content: Role labels & CTAs */}
@@ -230,12 +234,11 @@ const MobileHero = () => {
                 {/* Roles with red bars */}
                 <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
                     <div style={{ display: 'flex', gap: '3px', transform: 'skewX(-14deg)' }}>
-                        <div style={{ width: '3px', height: '28px', background: '#cc1100', borderRadius: '1px' }} />
-                        <div style={{ width: '3px', height: '28px', background: '#cc1100', borderRadius: '1px' }} />
+                        <div style={{ width: '3px', height: '18px', background: '#cc1100', borderRadius: '1px' }} />
+                        <div style={{ width: '3px', height: '18px', background: '#cc1100', borderRadius: '1px' }} />
                     </div>
                     <div style={{ display: 'flex', flexDirection: 'column' }}>
-                        <span className="mobile-role-text">Professional Video Editor</span>
-                        <span className="mobile-role-text" style={{ color: '#555558' }}>Motion Graphic Designer</span>
+                        <span className="mobile-role-text">Creative Editor</span>
                     </div>
                 </div>
 
@@ -297,7 +300,7 @@ const MobileHero = () => {
                     <ArrowDown size={17} />
                 </motion.div>
             </motion.div>
-        </section>
+        </motion.section>
     );
 };
 

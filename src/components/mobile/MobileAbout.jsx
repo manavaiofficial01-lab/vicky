@@ -1,41 +1,12 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 const profileImage = '/image-2.png';
-import { Briefcase, Calendar, MapPin, CheckCircle2, Sparkles } from 'lucide-react';
-
-const experiences = [
-    {
-        company: 'VDart',
-        role: 'Video Editor & Motion Designer',
-        type: 'Full-time',
-        period: 'Apr 2026 – Present',
-        location: 'Trichy · On-site',
-        skills: ['After Effects', 'Premiere Pro', 'Motion Design'],
-        current: true,
-    },
-    {
-        company: 'Rategle Technologies',
-        role: 'Video Editor',
-        type: 'Full-time',
-        period: 'Jul 2024 – Mar 2026 · 1 yr 9 mos',
-        location: 'On-site',
-        skills: ['Video Editing', 'Color Grading', 'Sound Design'],
-        current: false,
-    },
-];
-
-const skills = [
-    'Adobe Premiere Pro',
-    'After Effects',
-    'DaVinci Resolve',
-    'Color Grading',
-    'Sound Design',
-    'Motion Graphics',
-    'Social Media Reels',
-    'SAAS Explainer Videos',
-];
+import { Briefcase, Calendar, MapPin, Sparkles, ArrowUpRight } from 'lucide-react';
+import { getExperienceEntries, calculateTotalExperience } from '../../utils/experience';
 
 const MobileAbout = () => {
+    const experiences = getExperienceEntries();
+    const { label: experienceLabel } = calculateTotalExperience();
     return (
         <section
             id="about"
@@ -43,7 +14,7 @@ const MobileAbout = () => {
                 position: 'relative',
                 width: '100%',
                 padding: '48px 16px 60px 16px',
-                background: '#ffffff',
+                background: 'transparent',
                 color: '#111111',
                 overflow: 'hidden',
             }}
@@ -59,18 +30,6 @@ const MobileAbout = () => {
                     box-shadow: 0 10px 28px -6px rgba(0, 0, 0, 0.06);
                 }
             `}</style>
-
-            {/* Grain Texture */}
-            <div
-                style={{
-                    position: 'absolute',
-                    inset: 0,
-                    zIndex: 0,
-                    pointerEvents: 'none',
-                    opacity: 0.35,
-                    backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.22'/%3E%3C/svg%3E")`,
-                }}
-            />
 
             <div style={{ position: 'relative', zIndex: 1, display: 'flex', flexDirection: 'column', gap: '32px' }}>
                 {/* Section Header */}
@@ -120,7 +79,8 @@ const MobileAbout = () => {
                             margin: 0,
                         }}
                     >
-                        Hi, I’m <strong>Vignesh</strong> — a professional video editor and motion designer specializing in high-conversion SAAS explainer videos, dynamic social media reels, and commercial motion assets.
+                        I’m <strong>Modha Vignesh K</strong> — a <strong>Creative Editor</strong> with{' '}
+                        <strong>{experienceLabel} of full-time production experience</strong> shaping visual narratives for brands, media, and SaaS teams. Blending creative direction, editorial rhythm, motion, and sound, I turn raw concepts into cohesive films built to command attention.
                     </p>
                 </div>
 
@@ -159,8 +119,7 @@ const MobileAbout = () => {
                             right: '14px',
                             padding: '12px 16px',
                             borderRadius: '16px',
-                            background: 'rgba(255, 255, 255, 0.92)',
-                            backdropFilter: 'blur(16px)',
+                            background: 'rgba(255, 255, 255, 0.94)',
                             border: '1px solid rgba(0, 0, 0, 0.08)',
                             display: 'flex',
                             alignItems: 'center',
@@ -209,11 +168,19 @@ const MobileAbout = () => {
                     </div>
 
                     {experiences.map((exp, index) => (
-                        <div
+                        <a
                             key={index}
+                            href={exp.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
                             className="mobile-about-card"
                             data-aos="fade-up"
                             data-aos-delay={index * 80}
+                            style={{
+                                display: 'block',
+                                textDecoration: 'none',
+                                color: 'inherit',
+                            }}
                         >
                             <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', marginBottom: '10px' }}>
                                 <div>
@@ -225,9 +192,13 @@ const MobileAbout = () => {
                                             color: '#111111',
                                             margin: '0 0 2px 0',
                                             letterSpacing: '-0.015em',
+                                            display: 'inline-flex',
+                                            alignItems: 'center',
+                                            gap: '4px',
                                         }}
                                     >
                                         {exp.company}
+                                        <ArrowUpRight size={14} color="#88888c" />
                                     </h3>
                                     <div
                                         style={{
@@ -291,51 +262,8 @@ const MobileAbout = () => {
                                     </span>
                                 ))}
                             </div>
-                        </div>
+                        </a>
                     ))}
-                </div>
-
-                {/* Core Expertise Chips */}
-                <div data-aos="fade-up">
-                    <div
-                        style={{
-                            fontFamily: "'Inter', sans-serif",
-                            fontSize: '0.74rem',
-                            fontWeight: 600,
-                            textTransform: 'uppercase',
-                            letterSpacing: '0.06em',
-                            color: '#88888c',
-                            marginBottom: '10px',
-                        }}
-                    >
-                        Core Skills & Tools
-                    </div>
-                    <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
-                        {skills.map((item, idx) => (
-                            <div
-                                key={idx}
-                                data-aos="zoom-in"
-                                data-aos-delay={idx * 40}
-                                style={{
-                                    display: 'inline-flex',
-                                    alignItems: 'center',
-                                    gap: '6px',
-                                    padding: '8px 14px',
-                                    borderRadius: '100px',
-                                    background: '#ffffff',
-                                    border: '1px solid rgba(0, 0, 0, 0.09)',
-                                    boxShadow: '0 2px 8px rgba(0, 0, 0, 0.03)',
-                                    fontFamily: "'Inter', sans-serif",
-                                    fontSize: '0.78rem',
-                                    fontWeight: 500,
-                                    color: '#222224',
-                                }}
-                            >
-                                <CheckCircle2 size={13} color="#cc1100" />
-                                <span>{item}</span>
-                            </div>
-                        ))}
-                    </div>
                 </div>
             </div>
         </section>

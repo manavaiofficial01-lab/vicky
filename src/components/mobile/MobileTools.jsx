@@ -32,10 +32,40 @@ const logos = [
         src: '/logos/adobe-illustrator-icon-free-png.webp',
         scale: 1.17,
     },
+    {
+        id: 'blender',
+        name: 'Blender',
+        src: '/logos/blender.webp',
+        scale: 0.86,
+    },
+    {
+        id: 'runway',
+        name: 'RunwayML',
+        src: '/logos/runway.webp',
+        scale: 0.86,
+    },
+    {
+        id: 'claude-code',
+        name: 'Claude Code',
+        src: '/logos/claude-code.webp',
+        scale: 0.86,
+    },
+    {
+        id: 'chatgpt',
+        name: 'ChatGPT',
+        src: '/logos/chatgpt.webp',
+        scale: 0.86,
+    },
+    {
+        id: 'google-flow',
+        name: 'Google Flow',
+        src: '/logos/google-flow.webp',
+        scale: 0.86,
+    },
 ];
 
-/* Quadrupled for seamless infinite loop */
-const scrollerItems = [...logos, ...logos, ...logos, ...logos];
+/* Doubled for seamless infinite loop */
+const scrollerItems = [...logos, ...logos];
 
 const MobileTools = () => {
     return (
@@ -68,22 +98,11 @@ const MobileTools = () => {
                     align-items: center;
                     gap: 28px;
                     width: max-content;
-                    animation: mobileLogoMarquee 20s linear infinite;
+                    animation: mobileLogoMarquee 26s linear infinite;
                     will-change: transform;
+                    transform: translate3d(0, 0, 0);
                 }
             `}</style>
-
-            {/* Grain Texture */}
-            <div
-                style={{
-                    position: 'absolute',
-                    inset: 0,
-                    zIndex: 0,
-                    pointerEvents: 'none',
-                    opacity: 0.35,
-                    backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.22'/%3E%3C/svg%3E")`,
-                }}
-            />
 
             {/* Header Content */}
             <div data-aos="fade-up" style={{ position: 'relative', zIndex: 2, padding: '0 16px', marginBottom: '26px' }}>
@@ -122,7 +141,7 @@ const MobileTools = () => {
                     }}
                 >
                     Mastering Every Major<br />
-                    Industry Editing Tool
+                    Editing & AI Production Tool
                 </h2>
 
                 {/* Subtitle */}
@@ -132,12 +151,43 @@ const MobileTools = () => {
                         fontSize: '0.86rem',
                         color: '#55555a',
                         lineHeight: 1.5,
-                        maxWidth: '340px',
+                        maxWidth: '350px',
                         margin: '0 auto',
                     }}
                 >
-                    Whatever software your team relies on, I master it. No delays, no friction — just great edits.
+                    Always adapting to the latest creative &amp; AI shifts — blending hands-on manual craft with next-gen AI tools and a sharp design eye so both traditional edits and AI-driven video production feel seamless and ahead of the trend.
                 </p>
+
+                {/* Tool Names List */}
+                <div
+                    style={{
+                        display: 'flex',
+                        flexWrap: 'wrap',
+                        justifyContent: 'center',
+                        gap: '6px',
+                        maxWidth: '350px',
+                        margin: '14px auto 0',
+                    }}
+                >
+                    {logos.map((tool) => (
+                        <span
+                            key={tool.id}
+                            style={{
+                                fontFamily: "'Inter', sans-serif",
+                                fontSize: '0.7rem',
+                                fontWeight: 500,
+                                color: '#333336',
+                                background: 'rgba(0, 0, 0, 0.04)',
+                                border: '1px solid rgba(0, 0, 0, 0.08)',
+                                padding: '4px 10px',
+                                borderRadius: '100px',
+                                whiteSpace: 'nowrap',
+                            }}
+                        >
+                            {tool.name}
+                        </span>
+                    ))}
+                </div>
             </div>
 
             {/* ── Centered Stage: Concentric Rings + Orange Glow + Scroller ── */}
@@ -164,8 +214,7 @@ const MobileTools = () => {
                         width: '320px',
                         height: '320px',
                         borderRadius: '50%',
-                        background: 'radial-gradient(circle, rgba(234, 88, 12, 0.38) 0%, rgba(249, 115, 22, 0.18) 35%, rgba(251, 146, 60, 0.06) 58%, transparent 75%)',
-                        filter: 'blur(30px)',
+                        background: 'radial-gradient(circle, rgba(234, 88, 12, 0.28) 0%, rgba(249, 115, 22, 0.14) 38%, rgba(251, 146, 60, 0.04) 60%, transparent 76%)',
                         pointerEvents: 'none',
                         zIndex: 1,
                     }}
@@ -240,7 +289,6 @@ const MobileTools = () => {
                                     display: 'flex',
                                     alignItems: 'center',
                                     justifyContent: 'center',
-                                    filter: 'drop-shadow(0 10px 20px rgba(0, 0, 0, 0.15))',
                                     position: 'relative',
                                     zIndex: 2,
                                 }}

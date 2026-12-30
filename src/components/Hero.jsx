@@ -1,4 +1,4 @@
-import React, { useRef } from 'react';
+import React from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import { ArrowDown } from 'lucide-react';
 const profileMainImg = '/profile-main.png';
@@ -18,9 +18,9 @@ const subjectAnim = {
 
 const Hero = () => {
     const { scrollYProgress } = useScroll();
-    const scale = useTransform(scrollYProgress, [0, 0.18], [1, 0.92]);
-    const opacity = useTransform(scrollYProgress, [0, 0.16], [1, 0.55]);
-    const y = useTransform(scrollYProgress, [0, 0.18], [0, 50]);
+    const scale = useTransform(scrollYProgress, [0, 0.18], [1, 0.93]);
+    const opacity = useTransform(scrollYProgress, [0, 0.16], [1, 0.5]);
+    const y = useTransform(scrollYProgress, [0, 0.18], [0, 40]);
 
     return (
         <motion.section
@@ -42,16 +42,20 @@ const Hero = () => {
                 opacity,
                 y,
                 transformOrigin: 'center 40%',
+                willChange: 'transform, opacity',
+                backfaceVisibility: 'hidden',
+                WebkitBackfaceVisibility: 'hidden',
             }}
         >
             {/* Google Fonts */}
             <style>{`
-                @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;600;700;800&display=swap');
+                @import url('https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@300;400;600;700;800&display=swap');
 
                 .hero-title {
-                    font-family: 'Bebas Neue', 'Impact', sans-serif;
-                    font-size: clamp(6.5rem, 22vw, 23rem);
-                    line-height: 0.85;
+                    font-family: 'Impact', 'Anton', sans-serif;
+                    font-weight: 400;
+                    font-size: clamp(5.5rem, 18.5vw, 19rem);
+                    line-height: 0.9;
                     text-transform: uppercase;
                     text-align: center;
                     background: linear-gradient(180deg,
@@ -66,16 +70,16 @@ const Hero = () => {
                     background-clip: text;
                     margin: 0;
                     padding: 0;
-                    letter-spacing: 0.01em;
+                    letter-spacing: 0.015em;
                     transform-origin: center;
                 }
 
                 /* Mobile: make the text fill the width & stand tall */
                 @media (max-width: 640px) {
                     .hero-title {
-                        font-size: 30vw;
-                        line-height: 0.88;
-                        letter-spacing: -0.01em;
+                        font-size: 20vw;
+                        line-height: 0.9;
+                        letter-spacing: 0;
                         width: 100vw;
                         padding: 0 4px;
                     }
@@ -118,29 +122,22 @@ const Hero = () => {
                 }
             `}</style>
 
-            {/* ── Grain texture ── */}
-            <div style={{
-                position: 'absolute', inset: 0, zIndex: 1,
-                pointerEvents: 'none', opacity: 0.55,
-                backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.22'/%3E%3C/svg%3E")`,
-            }} />
-
-            {/* ── Top-left label: VIDEO EDITOR ── */}
+            {/* ── Top-left label ── */}
             <motion.div
                 variants={fadeDown(0.2)}
                 className="hero-label"
                 style={{ position: 'absolute', top: 'clamp(28px,4vw,52px)', left: 'clamp(28px,4vw,64px)', zIndex: 20 }}
             >
-                VISUAL STORYTELLER
+                CREATIVE THINKING
             </motion.div>
 
-            {/* ── Top-right label: PORTFOLIO ── */}
+            {/* ── Top-right label ── */}
             <motion.div
                 variants={fadeDown(0.3)}
                 className="hero-label"
                 style={{ position: 'absolute', top: 'clamp(28px,4vw,52px)', right: 'clamp(28px,4vw,64px)', zIndex: 20 }}
             >
-                MOTION & DESIGN
+                VISUAL EXECUTION
             </motion.div>
 
             {/* ── Giant PORTFOLIO text — behind person ── */}
@@ -155,9 +152,9 @@ const Hero = () => {
                 variants={subjectAnim}
                 style={{
                     position: 'absolute',
-                    bottom: '-10%',
+                    bottom: '-6%',
                     zIndex: 5,
-                    height: '118%',
+                    height: '96%',
                     width: '100%',
                     display: 'flex',
                     justifyContent: 'center',
@@ -172,10 +169,9 @@ const Hero = () => {
                         height: '100%',
                         width: 'auto',
                         objectFit: 'contain',
-                        filter: 'grayscale(100%) contrast(1.12) brightness(0.96)',
                         transformOrigin: 'bottom center',
-                        WebkitMaskImage: 'linear-gradient(to top, transparent 0%, black 16%, black 100%)',
-                        maskImage: 'linear-gradient(to top, transparent 0%, black 16%, black 100%)',
+                        WebkitMaskImage: 'linear-gradient(to top, transparent 0%, black 12%, black 100%)',
+                        maskImage: 'linear-gradient(to top, transparent 0%, black 12%, black 100%)',
                     }}
                 />
             </motion.div>
@@ -203,7 +199,7 @@ const Hero = () => {
                             transition={{ duration: 0.5, delay: 1.05 + i * 0.1, ease: [0.16, 1, 0.3, 1] }}
                             style={{
                                 width: 'clamp(3px,0.35vw,4px)',
-                                height: 'clamp(30px,4vw,50px)',
+                                height: 'clamp(20px,2.2vw,28px)',
                                 background: '#e00000',
                                 borderRadius: '1px',
                                 transformOrigin: 'top',
@@ -212,9 +208,9 @@ const Hero = () => {
                     ))}
                 </div>
 
-                {/* Role labels stagger in */}
+                {/* Role label */}
                 <div style={{ display: 'flex', flexDirection: 'column' }}>
-                    {['Motion Graphic Designer','Professional Video Editor' ].map((line, i) => (
+                    {['Creative Editor'].map((line, i) => (
                         <motion.span
                             key={line}
                             initial={{ opacity: 0, x: -20 }}

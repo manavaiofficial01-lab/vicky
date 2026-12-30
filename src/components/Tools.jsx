@@ -33,10 +33,40 @@ const logos = [
         src: '/logos/adobe-illustrator-icon-free-png.webp',
         scale: 1.17,
     },
+    {
+        id: 'blender',
+        name: 'Blender',
+        src: '/logos/blender.webp',
+        scale: 0.86,
+    },
+    {
+        id: 'runway',
+        name: 'RunwayML',
+        src: '/logos/runway.webp',
+        scale: 0.86,
+    },
+    {
+        id: 'claude-code',
+        name: 'Claude Code',
+        src: '/logos/claude-code.webp',
+        scale: 0.86,
+    },
+    {
+        id: 'chatgpt',
+        name: 'ChatGPT',
+        src: '/logos/chatgpt.webp',
+        scale: 0.86,
+    },
+    {
+        id: 'google-flow',
+        name: 'Google Flow',
+        src: '/logos/google-flow.webp',
+        scale: 0.86,
+    },
 ];
 
-/* Quadrupled array for seamless, continuous infinite marquee loop */
-const scrollerItems = [...logos, ...logos, ...logos, ...logos];
+/* Doubled array for seamless, continuous infinite marquee loop */
+const scrollerItems = [...logos, ...logos];
 
 const Tools = () => {
     return (
@@ -44,23 +74,17 @@ const Tools = () => {
             id="tools"
             initial={{ opacity: 0 }}
             whileInView={{ opacity: 1 }}
-            viewport={{ once: true, amount: 0.2 }}
+            viewport={{ once: true, amount: 0.05 }}
             style={{
-                /* Page-above-page stacking: Section 3 comes above Section 2 (About) */
-                position: 'sticky',
-                top: 0,
-                zIndex: 15,
+                position: 'relative',
                 width: '100%',
-                minHeight: '100vh',
                 display: 'flex',
                 flexDirection: 'column',
                 alignItems: 'center',
                 justifyContent: 'center',
-                padding: 'clamp(80px, 10vw, 130px) 0',
+                padding: 'clamp(70px, 8vw, 110px) 0',
                 background: '#ffffff',
-                borderRadius: 'clamp(32px, 5vw, 56px) clamp(32px, 5vw, 56px) 0 0',
-                borderTop: '1px solid rgba(0, 0, 0, 0.08)',
-                boxShadow: '0 -30px 80px -10px rgba(0, 0, 0, 0.16), 0 -10px 30px rgba(0, 0, 0, 0.08)',
+                borderTop: '1px solid rgba(0, 0, 0, 0.06)',
                 color: '#111111',
                 overflow: 'hidden',
             }}
@@ -83,31 +107,20 @@ const Tools = () => {
                     align-items: center;
                     gap: clamp(48px, 6vw, 84px);
                     width: max-content;
-                    animation: logoMarquee 26s linear infinite;
+                    animation: logoMarquee 34s linear infinite;
                     will-change: transform;
+                    transform: translate3d(0, 0, 0);
                 }
 
                 /* Logo items glide smoothly without stopping on hover */
                 .logo-scroller-item {
-                    transition: transform 0.3s ease, filter 0.3s ease;
+                    transition: transform 0.3s ease;
                 }
 
                 .logo-scroller-item:hover {
-                    filter: drop-shadow(0 18px 32px rgba(234, 88, 12, 0.28)) drop-shadow(0 8px 16px rgba(0, 0, 0, 0.15));
+                    transform: scale(1.06);
                 }
             `}</style>
-
-            {/* Grain Texture */}
-            <div
-                style={{
-                    position: 'absolute',
-                    inset: 0,
-                    zIndex: 0,
-                    pointerEvents: 'none',
-                    opacity: 0.35,
-                    backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.22'/%3E%3C/svg%3E")`,
-                }}
-            />
 
             {/* ── Top Header Section ── */}
             <div
@@ -164,7 +177,7 @@ const Tools = () => {
                     }}
                 >
                     Mastering Every Major<br />
-                    Industry Editing Tool
+                    Editing & AI Production Tool
                 </motion.h2>
 
                 {/* Subtitle */}
@@ -178,12 +191,47 @@ const Tools = () => {
                         fontSize: 'clamp(0.95rem, 1.25vw, 1.05rem)',
                         color: '#55555a',
                         lineHeight: 1.55,
-                        maxWidth: '540px',
+                        maxWidth: '580px',
                         margin: '0 auto',
                     }}
                 >
-                    Whatever software your team relies on, I master it. No delays, no friction — just great edits.
+                    Always adapting to the latest creative &amp; AI shifts — blending hands-on manual craft with next-gen AI tools and a sharp design eye so both traditional edits and AI-driven video production feel seamless and ahead of the trend.
                 </motion.p>
+
+                {/* Tool Names List */}
+                <motion.div
+                    initial={{ opacity: 0, y: 12 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ duration: 0.6, delay: 0.25 }}
+                    style={{
+                        display: 'flex',
+                        flexWrap: 'wrap',
+                        justifyContent: 'center',
+                        gap: '8px',
+                        maxWidth: '680px',
+                        margin: '20px auto 0',
+                    }}
+                >
+                    {logos.map((tool) => (
+                        <span
+                            key={tool.id}
+                            style={{
+                                fontFamily: "'Inter', sans-serif",
+                                fontSize: '0.76rem',
+                                fontWeight: 500,
+                                color: '#333336',
+                                background: 'rgba(0, 0, 0, 0.04)',
+                                border: '1px solid rgba(0, 0, 0, 0.08)',
+                                padding: '5px 12px',
+                                borderRadius: '100px',
+                                whiteSpace: 'nowrap',
+                            }}
+                        >
+                            {tool.name}
+                        </span>
+                    ))}
+                </motion.div>
             </div>
 
             {/* ── Centered Stage: Concentric Rings + Orange Glow + Scroller ── */}
@@ -208,25 +256,7 @@ const Tools = () => {
                         width: 'min(90vw, 750px)',
                         height: 'min(90vw, 750px)',
                         borderRadius: '50%',
-                        background: 'radial-gradient(circle, rgba(234, 88, 12, 0.36) 0%, rgba(249, 115, 22, 0.2) 32%, rgba(251, 146, 60, 0.06) 55%, transparent 72%)',
-                        filter: 'blur(38px)',
-                        pointerEvents: 'none',
-                        zIndex: 1,
-                    }}
-                />
-
-                {/* Center Core Glow */}
-                <div
-                    style={{
-                        position: 'absolute',
-                        top: '50%',
-                        left: '50%',
-                        transform: 'translate(-50%, -50%)',
-                        width: '280px',
-                        height: '280px',
-                        borderRadius: '50%',
-                        background: 'radial-gradient(circle, rgba(234, 88, 12, 0.48) 0%, rgba(249, 115, 22, 0.2) 50%, transparent 70%)',
-                        filter: 'blur(22px)',
+                        background: 'radial-gradient(circle, rgba(234, 88, 12, 0.28) 0%, rgba(249, 115, 22, 0.14) 36%, rgba(251, 146, 60, 0.04) 58%, transparent 74%)',
                         pointerEvents: 'none',
                         zIndex: 1,
                     }}
@@ -322,7 +352,6 @@ const Tools = () => {
                                     justifyContent: 'center',
                                     cursor: 'pointer',
                                     zIndex: 2,
-                                    filter: 'drop-shadow(0 14px 28px rgba(0, 0, 0, 0.15))',
                                 }}
                             >
                                 <img

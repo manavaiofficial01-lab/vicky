@@ -83,10 +83,10 @@ const MobileNavbar = () => {
                         padding: '10px 16px',
                         borderRadius: '24px',
                         background: scrolled
-                            ? 'rgba(255, 255, 255, 0.92)'
-                            : 'rgba(255, 255, 255, 0.82)',
-                        backdropFilter: 'blur(24px) saturate(180%)',
-                        WebkitBackdropFilter: 'blur(24px) saturate(180%)',
+                            ? 'rgba(255, 255, 255, 0.94)'
+                            : 'rgba(255, 255, 255, 0.88)',
+                        backdropFilter: 'blur(12px) saturate(130%)',
+                        WebkitBackdropFilter: 'blur(12px) saturate(130%)',
                         border: '1px solid rgba(0, 0, 0, 0.08)',
                         boxShadow: scrolled
                             ? '0 12px 30px -6px rgba(0, 0, 0, 0.1), 0 4px 10px rgba(0, 0, 0, 0.04)'
