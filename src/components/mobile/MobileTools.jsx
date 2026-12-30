@@ -3,28 +3,10 @@ import React from 'react';
 /* ── Real Industry-Standard Logos with Calibrated Optical Scale Multipliers ── */
 const logos = [
     {
-        id: 'davinci',
-        name: 'DaVinci Resolve',
-        src: '/logos/davinci-resolve-app-icon-on-transparent-background-free-png.webp',
-        scale: 1.08,
-    },
-    {
         id: 'aftereffects',
         name: 'Adobe After Effects',
         src: '/logos/after%20effects.webp',
         scale: 0.86,
-    },
-    {
-        id: 'premiere',
-        name: 'Adobe Premiere Pro',
-        src: '/logos/adobe-premiere-pro-icon-free-png.webp',
-        scale: 1.27,
-    },
-    {
-        id: 'photoshop',
-        name: 'Adobe Photoshop',
-        src: '/logos/adobe-photoshop-logo-on-a-transparent-background-free-png.webp',
-        scale: 1.04,
     },
     {
         id: 'illustrator',
@@ -33,21 +15,27 @@ const logos = [
         scale: 1.17,
     },
     {
+        id: 'photoshop',
+        name: 'Adobe Photoshop',
+        src: '/logos/adobe-photoshop-logo-on-a-transparent-background-free-png.webp',
+        scale: 1.04,
+    },
+    {
+        id: 'premiere',
+        name: 'Adobe Premiere Pro',
+        src: '/logos/adobe-premiere-pro-icon-free-png.webp',
+        scale: 1.27,
+    },
+    {
+        id: 'antigravity',
+        name: 'Antigravity',
+        src: '/logos/antigravity.webp',
+        scale: 0.86,
+    },
+    {
         id: 'blender',
         name: 'Blender',
         src: '/logos/blender.webp',
-        scale: 0.86,
-    },
-    {
-        id: 'runway',
-        name: 'RunwayML',
-        src: '/logos/runway.webp',
-        scale: 0.86,
-    },
-    {
-        id: 'claude-code',
-        name: 'Claude Code',
-        src: '/logos/claude-code.webp',
         scale: 0.86,
     },
     {
@@ -57,9 +45,27 @@ const logos = [
         scale: 0.86,
     },
     {
+        id: 'claude-code',
+        name: 'Claude Code',
+        src: '/logos/claude-code.webp',
+        scale: 0.86,
+    },
+    {
+        id: 'davinci',
+        name: 'DaVinci Resolve',
+        src: '/logos/davinci-resolve-app-icon-on-transparent-background-free-png.webp',
+        scale: 1.08,
+    },
+    {
         id: 'google-flow',
         name: 'Google Flow',
         src: '/logos/google-flow.webp',
+        scale: 0.86,
+    },
+    {
+        id: 'runway',
+        name: 'RunwayML',
+        src: '/logos/runway.webp',
         scale: 0.86,
     },
 ];

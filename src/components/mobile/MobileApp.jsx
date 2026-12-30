@@ -6,6 +6,7 @@ import MobileHero from './MobileHero';
 import MobileAbout from './MobileAbout';
 import CreativeRoleShowcase from '../CreativeRoleShowcase';
 import MobileTools from './MobileTools';
+import Achievements from '../Achievements';
 import MobileWorks from './MobileWorks';
 import MobileContact from './MobileContact';
 
@@ -55,6 +56,7 @@ const MobileApp = () => {
                     <MobileAbout />
                     <CreativeRoleShowcase isMobile />
                     <MobileTools />
+                    <Achievements isMobile />
                     <MobileWorks />
                     <MobileContact />
                 </div>

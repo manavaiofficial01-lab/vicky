@@ -5,6 +5,7 @@ import { Menu, X, Phone, Download, MessageCircle, ArrowUpRight, FileText } from 
 const navLinks = [
     { name: 'About', href: '#about' },
     { name: 'Tools', href: '#tools' },
+    { name: 'Achievements', href: '#achievements' },
     { name: 'Works', href: '#works' },
     { name: 'Contact', href: '#contact' },
 ];

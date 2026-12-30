@@ -6,6 +6,7 @@ import CreativeRoleShowcase from './components/CreativeRoleShowcase';
 import Works from './components/Works';
 import Contact from './components/Contact';
 import Tools from './components/Tools';
+import Achievements from './components/Achievements';
 import MobileApp from './components/mobile/MobileApp';
 
 /* ── Desktop Application Layout (Preserved Exactly As Before) ── */
@@ -30,6 +31,7 @@ function DesktopApp() {
           <About />
           <CreativeRoleShowcase />
           <Tools />
+          <Achievements />
           <Works />
           <Contact />
         </div>
